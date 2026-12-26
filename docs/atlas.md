@@ -4,7 +4,9 @@
 
 ## Explore without installing Python
 
-After downloading and extracting this repository, open `docs/index.html` in a current browser. Keep the CSS and JS files beside it. The app works from disk and does not call a model or upload files. Use `#atlas`, `#ask` or `#review` in a hosted URL to link directly to a workspace.
+Open [Atlas Studio](https://m1ngsh3n.github.io/ST-Volume/), [Ask the atlas](https://m1ngsh3n.github.io/ST-Volume/#ask) or [Agent Workbench](https://m1ngsh3n.github.io/ST-Volume/#review) directly in your browser.
+
+For offline use, download and extract this repository, then open `docs/index.html`. Keep the CSS and JS files beside it. The app works from disk and does not call a model or upload files.
 
 - **Atlas.** Drag or use arrow keys to orbit. The wheel and ± buttons control magnification. Select a region to fit that region to the view. Hover over a visible glyph to inspect a display bin, not an individual measured cell. Click a bin to pin its AP, ML and DV coordinates and all four relative marker levels. R resets the camera. Reset all also clears the selection and filters.
 - **Ask.** Open the conversation beside the volume. Try `Compare Drd2 in striatum and hippocampus` or `Show Gad2 in cerebellum`. Each result bar shows a mean on the full 0–100% marker scale. Click the region to inspect it and use **Controls** to adjust the view. Atlas and Workbench conversations are separate.

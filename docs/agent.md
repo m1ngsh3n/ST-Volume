@@ -1,12 +1,12 @@
 # Agent workflow: from a request to a reviewable proposal
 
-[Home](../README.md) · [Interactive replay](../README.md#browser-demo) · [Numerical methods](../METHODS.md#screening-and-recovery)
+[Home](../README.md) · [Open Agent Workbench](https://m1ngsh3n.github.io/ST-Volume/#review) · [Numerical methods](../METHODS.md#screening-and-recovery)
 
 **Try the geometry screen locally.** You do not need an LLM, account or server. The CLI implements the numerical screening step. It neither sends data to a service nor overwrites the input. The browser includes a compact Atlas Studio and a conversational Workbench for the bundled examples, not the full research server.
 
 ## Try a conversation
 
-Open `docs/index.html` and choose **Agent Workbench**. Press Enter to send, Shift+Enter for a new line. The input recognizes short English or Chinese commands. Chats live in the page, with no persistence or external model requests.
+Open [Agent Workbench](https://m1ngsh3n.github.io/ST-Volume/#review) online, or open `docs/index.html` and choose **Agent Workbench** offline. Press Enter to send, Shift+Enter for a new line. The input recognizes short English or Chinese commands. Chats live in the page, with no persistence or external model requests.
 
 | Ask | What changes |
 | --- | --- |

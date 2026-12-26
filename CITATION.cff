@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use ST-Volume in your research, please cite this software."
 title: "ST-Volume"
 type: software
+repository-code: "https://github.com/m1ngsh3n/ST-Volume"
+url: "https://m1ngsh3n.github.io/ST-Volume/"
 authors:
   - name: "ST-Volume contributors"
 license: MIT

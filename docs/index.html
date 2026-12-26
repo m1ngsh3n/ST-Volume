@@ -172,12 +172,15 @@
   <form method="dialog"><button aria-label="Close">×</button></form>
   <div class="kicker">ST-Volume</div>
   <h1>Explore the demo</h1>
+  <p><a href="https://github.com/m1ngsh3n/ST-Volume" target="_blank" rel="noopener noreferrer">Source code ↗</a> · <a href="https://github.com/m1ngsh3n/ST-Volume/blob/main/docs/reproduce.md" target="_blank" rel="noopener noreferrer">Flysta3D tutorial ↗</a></p>
   <h2>Atlas Studio</h2>
   <p>Drag or use arrow keys to orbit. Zoom with the wheel or + and −. Select a region to isolate it, then move the AP cutaway to remove posterior bins. Explode moves six depth blocks apart for viewing only.</p>
   <p>Animal 1 · <a href="https://cellxgene.cziscience.com/collections/0cca8620-8dee-45d0-aef5-23f032a5cf09" target="_blank" rel="noopener">Mouse brain MERFISH atlas ↗</a>. The overview summarizes 240,000 predicted sites from 300 virtual sections between 129 measured sections. Bins show transferred region labels or mean predicted expression, clipped at the positive 99.5th percentile per gene. Colors are relative, not comparable across genes.</p>
   <h2>Agent Workbench</h2>
   <p>Try “Screen the gap”, “Why?”, then “Confirm preview” or “Undo”. Try “Compare”, “Swipe”, “Show S08” or “Where is Drd2 highest?” 中文示例：检查缺损、为什么、确认预览、撤销、查看 S08。 The screen uses observed coordinates, not the preset name. A nomination is for review only. Confirm to compare with the precomputed recovery, or start over. The original stays intact.</p>
-  <p>Choose Neighbors for three adjacent sections at a shared scale. Press R for camera reset, ? for this guide. Both views run locally. This is an interactive replay, not live inference. No language model, API key or data upload is needed. For a new 13-section CSV, use the Python package:</p>
+  <p>Choose Neighbors for three adjacent sections at a shared scale. Press R for camera reset, ? for this guide. Both views run locally. This is an interactive replay, not live inference. No language model, API key or data upload is needed.</p>
+  <h2>Screen your own sections</h2>
+  <p>Prepare a <a href="https://github.com/m1ngsh3n/ST-Volume/blob/main/docs/agent.md#screen-your-own-stack" target="_blank" rel="noopener noreferrer">13-section CSV ↗</a>, then run this command in your local Python environment:</p>
   <code>python -m scripts.screen_stack data/stack.csv --review-html outputs/review.html</code>
   <p>The optional report contains your section labels, depths and sampled geometry. Keep it private. It never opens a recovery preview. The separate MERFISH example always uses bundled data.</p>
 </dialog>

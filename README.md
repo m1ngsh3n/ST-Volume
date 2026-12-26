@@ -1,10 +1,20 @@
 <h1 align="center">ST-Volume</h1>
 <p align="center"><strong>Reconstruct virtual sections, query 3D gene expression and review tissue geometry.</strong></p>
 <p align="center">
-  <a href="#browser-demo">Explore the demo</a> &nbsp;·&nbsp;
+  <a href="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml"><img src="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml/badge.svg?branch=main" alt="CPU tests on main"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.10-366C91.svg" alt="Tested with Python 3.10"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-557969.svg" alt="MIT license"></a>
+</p>
+<p align="center">
+  <a href="https://m1ngsh3n.github.io/ST-Volume/"><strong>Open Atlas Studio</strong></a> &nbsp;·&nbsp;
+  <a href="https://m1ngsh3n.github.io/ST-Volume/#review"><strong>Try Agent Workbench</strong></a> &nbsp;·&nbsp;
+  <a href="https://m1ngsh3n.github.io/ST-Volume/#ask"><strong>Ask the atlas</strong></a>
+</p>
+<p align="center">
   <a href="#quick-start">Run locally</a> &nbsp;·&nbsp;
   <a href="docs/reproduce.md">Reproduce a section</a> &nbsp;·&nbsp;
-  <a href="METHODS.md">Methods &amp; metrics</a>
+  <a href="METHODS.md">Methods &amp; metrics</a> &nbsp;·&nbsp;
+  <a href="#citation-and-license">Cite ST-Volume</a>
 </p>
 
 <picture>
@@ -18,15 +28,15 @@ ST-Volume fits a geometric and molecular model to aligned spatial transcriptomic
 
 ## Browser demo
 
-**Start with the viewer.** Open `docs/index.html` in the extracted repository. Keep the files in `docs/` together. No installation, API key or dedicated GPU required. GitHub’s source view shows HTML as text.
+**[Launch the interactive demo](https://m1ngsh3n.github.io/ST-Volume/)** without installing Python or providing an API key. To work offline, open `docs/index.html` after downloading and extracting the repository. Keep the files in `docs/` together.
 
 The atlas uses WebGL 2 when available and falls back to Canvas 2D. Dragging and rotating keep the same resolution and the same selected display bins as the still view.
 
 | Workspace | A first experiment |
 | --- | --- |
-| **Atlas Studio** | Drag to orbit, click a domain to isolate it, then select **Gene → Dual (A+B)**. Compare *Slc17a7* and *Gad2*, move the AP cutaway and click a bin for its coordinates and relative levels. |
-| **Agent Workbench** | Type **Screen the gap** → **Why?** → **Confirm preview** → **Swipe**. Drag across the gap. Type **Undo** or try **Screen control** to see an abstention. |
-| **Ask the atlas** | Choose **Ask** beside Atlas controls. Try **Compare Drd2 in striatum and hippocampus**. Select a result to focus the 3D view. Type **Show Pvalb and Gad2** to compare two channels. Chinese commands work too: **检查缺损 → 为什么 → 确认预览 → 撤销**. |
+| [**Atlas Studio**](https://m1ngsh3n.github.io/ST-Volume/) | Drag to orbit, click a domain to isolate it, then select **Gene → Dual (A+B)**. Compare *Slc17a7* and *Gad2*, move the AP cutaway and click a bin for its coordinates and relative levels. |
+| [**Agent Workbench**](https://m1ngsh3n.github.io/ST-Volume/#review) | Type **Screen the gap** → **Why?** → **Confirm preview** → **Swipe**. Drag across the gap. Type **Undo** or try **Screen control** to see an abstention. Chinese commands work too: **检查缺损 → 为什么 → 确认预览 → 撤销**. |
+| [**Ask the atlas**](https://m1ngsh3n.github.io/ST-Volume/#ask) | Try **Compare Drd2 in striatum and hippocampus**. Select a result to focus the 3D view. Type **Show Pvalb and Gad2** to compare two channels. |
 
 The browser uses local command rules, precomputed synthetic recovery examples and a binned MERFISH atlas. It calculates marker summaries locally. There is no live LLM call, data upload or fitting in the browser. [Screen your own CSV with Python](docs/agent.md) · [Display conventions](docs/atlas.md)
 
@@ -70,11 +80,32 @@ Open `outputs/review.html` to inspect the primary sample in 3D or next to adjace
 
 ## Quick start
 
-Run from the repository root. Tested with CPython 3.10 on Windows (CPU). Use a fresh virtual environment; on Windows PowerShell activate with `.\.venv\Scripts\Activate.ps1`, or on Linux/macOS with `source .venv/bin/activate`.
+Clone the repository with Git:
 
 ```sh
+git clone https://github.com/m1ngsh3n/ST-Volume.git
+cd ST-Volume
+```
+
+Alternatively, [download the source ZIP](https://github.com/m1ngsh3n/ST-Volume/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `st_volume.py`.
+
+From the repository root, create a new environment with **Python 3.10**. CPU tests run on Windows and Ubuntu.
+
+**Windows PowerShell**
+
+```powershell
 python -m venv .venv
-# Activate the environment before continuing.
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `python` for installation and the remaining commands.
+
+**Linux / macOS**
+
+```sh
+python3.10 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
@@ -143,6 +174,8 @@ This is the numerical reference implementation with a lightweight local viewer. 
 - [Agent roles, screening and prompts](docs/agent.md)
 - [Browser data, source attribution and media regeneration](docs/atlas.md)
 - [Flysta3D target definitions](configs/flysta3d/splits.json) · [Tests](tests)
+
+For help, [open an issue](https://github.com/m1ngsh3n/ST-Volume/issues/new) with the command or browser steps, the expected result and the actual output. Use the synthetic examples whenever possible. Do not attach private data, section reports or credentials.
 
 ## Citation and license
 
