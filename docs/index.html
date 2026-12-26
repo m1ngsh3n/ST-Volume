@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="Explore a reconstructed MERFISH hemisphere and review coordinate-based screening with ST-Volume. Works offline.">
+  <title>ST-Volume · Atlas Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="#81d3cb" stroke-width="2.5" d="M16 2 30 16 16 30 2 16Z"/><path fill="#81d3cb" d="M16 7 25 16 16 25 7 16Z"/><path fill="#efc691" d="m16 7 9 9h-9z"/></svg>
+    <div><strong>ST-Volume</strong><small>Spatial atlas suite</small></div>
+  </div>
+  <nav aria-label="Workspace">
+    <button id="atlasTab" aria-pressed="true" aria-controls="atlasPane">
+      <svg viewBox="0 0 20 20"><path d="m10 1 8 4.5v9L10 19l-8-4.5v-9L10 1Zm0 18v-9m-8-4.5 8 4.5 8-4.5"/></svg>Atlas Studio
+    </button>
+    <button id="reviewTab" aria-pressed="false" aria-controls="reviewPane">
+      <svg viewBox="0 0 20 20"><path d="M5 15H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-5 3zM6 7h8m-8 4h5"/></svg>Agent Workbench
+    </button>
+  </nav>
+  <div class="actions">
+    <button id="guide"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 14v-4H8m2-4v.6"/></svg>Guide</button>
+    <button data-export title="Save the current view as PNG"><svg viewBox="0 0 20 20"><path d="M2 6h4l1-2h6l1 2h4v11H2ZM13 11a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capture <small>PNG</small></button>
+  </div>
+</header>
+<template id="reviewData">null</template>
+<main>
+  <div class="workspace" id="atlasPane">
+    <section class="stage">
+      <div class="stageTop">
+        <div class="kicker">MERFISH · Animal 1</div>
+        <h1>Mouse hemisphere</h1>
+        <div class="subtitle"><span id="binCount"></span> <span id="modeName"></span></div>
+      </div>
+      <div class="scene" id="volume">
+        <canvas id="brain" role="img" aria-label="Binned 3D hemisphere. Select Ask and try “Compare Drd2 in striatum and hippocampus”. Click a result to inspect it. Use Controls to return. Drag or use arrow keys to orbit. Click a bin to inspect." tabindex="0"></canvas>
+        <div id="readout" hidden></div>
+      </div>
+      <div id="compass" aria-hidden="true"></div>
+      <div id="scale">1 mm</div>
+      <div class="dock">
+        <div class="toolbar">
+          <button id="turn" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M6 3v14l11-7Z"/></svg>Rotate</button>
+          <button id="swap">Opposite</button>
+          <button id="spread" aria-pressed="false">Explode</button>
+          <div class="zoom">
+            <button data-factor=".86" aria-label="Zoom out">−</button><output>100%</output>
+            <button data-factor="1.16" aria-label="Zoom in">+</button>
+          </div>
+          <button data-home title="Reset camera (R)">Reset</button>
+        </div>
+        <small>Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Click a bin to inspect</small>
+      </div>
+    </section>
+    <aside aria-label="Atlas controls" id="atlasControls">
+      <div class="bar"><span>Atlas controls</span><div><button class="link ask" id="askAtlas" aria-controls="chat"><svg viewBox="0 0 20 20"><path d="M4 14H2V3h16v11h-8l-6 4Z M6 7h8m-8 3h5"/></svg>Ask</button><button class="link" data-reset>Reset all</button></div></div>
+      <section class="group">
+        <h2>View</h2>
+        <div class="tabs">
+          <button id="regionsTab" aria-pressed="true">Domains</button>
+          <button id="geneTab" aria-pressed="false">Gene</button>
+          <button id="structureTab" aria-pressed="false">Structure</button>
+        </div>
+        <div id="regions">
+          <div class="row small"><span>Full-atlas bins</span><button class="link" id="all">All domains</button></div>
+          <div id="list"></div>
+        </div>
+        <div id="expression" hidden>
+          <div class="tabs"><button id="single">Single</button><button id="dual">Dual (A+B)</button></div>
+          <div class="row small"><span id="markerA">Marker</span><span class="tag">Model prediction</span></div>
+          <div class="tabs" id="genes"></div>
+          <div id="second" hidden>
+            <div class="row small"><span>Marker B</span></div>
+            <div class="tabs" id="genesB"></div>
+          </div>
+          <div class="row"><label for="cutoff">Reveal threshold</label><output id="reveal"></output></div>
+          <input id="cutoff" type="range" min="0" max="99" value="35">
+          <div id="singleKey">
+          <div class="heat"></div>
+          <div class="row sub"><span>0</span><span id="limit"></span></div>
+          <p>Bin means are displayed on each marker’s own scale. Low values are hidden below the threshold.</p>
+          <div class="row small">Highest mean display levels</div>
+          <div id="leaders"></div>
+          </div>
+          <p id="dualNote" hidden>Amber and teal encode the two marker scales independently. Pale overlap marks bins high on both. A bin is shown if either marker passes the threshold.</p>
+        </div>
+        <div id="structure" hidden>
+          <div class="tabs"><button id="relief">Relief</button><button id="depth">AP depth</button></div>
+          <div id="depthKey" hidden><div class="heat"></div><div class="row sub"><span>Anterior</span><span>Posterior</span></div></div>
+          <p id="structureNote"></p>
+        </div>
+      </section>
+      <section class="group">
+        <h2>Volume</h2>
+        <div class="tabs"><button data-pose="oblique">Oblique</button><button data-pose="lateral">Lateral</button><button data-pose="dorsal">Dorsal</button></div>
+        <div class="row"><label for="clip">AP cutaway</label><output id="plane"></output></div>
+        <input id="clip" type="range" min="0" max="251" value="251">
+        <div class="row"><label for="size">Point size</label><output id="radius">1.00×</output></div>
+        <input id="size" type="range" min="55" max="160" value="100">
+      </section>
+      <section class="group" id="pin" hidden>
+        <div class="row"><h2>Bin inspector</h2><button class="link" id="clearPin">Clear</button></div>
+        <div id="pinned"></div>
+      </section>
+      <details class="group">
+        <summary>Data provenance</summary>
+        <p>300 virtual sections between 129 measured sections. The display groups 240,000 predictions into 120 µm bins. Domains come from transferred labels.</p>
+        <button class="link" id="source">Data &amp; methods ↗</button>
+      </details>
+    </aside>
+  </div>
+  <div class="workspace" id="reviewPane" hidden>
+    <section class="stage">
+      <div class="stageTop">
+        <div id="caseSource" class="kicker">Synthetic replay · 13 sections</div>
+        <h1 id="caseTitle">Global strain</h1>
+        <div class="subtitle"><span id="site"></span></div>
+      </div>
+      <div class="scene" id="scene">
+        <canvas id="canvas" role="img" aria-label="Synthetic example. Use arrow keys to rotate the stack." tabindex="0"></canvas>
+      </div>
+      <div class="reviewFoot">
+        <div id="legend"></div>
+        <div id="swipePane" hidden><input aria-label="Comparison divider" type="range" id="divider" min="0" max="100" value="50"></div>
+      </div>
+      <div class="dock">
+        <div class="toolbar">
+          <button data-view="stack">3D stack</button><button data-view="plane">Section</button>
+          <button data-view="neighbors">Neighbors</button>
+          <button data-view="compare" hidden>Compare</button><button data-view="wipe" hidden>Swipe</button>
+          <div class="zoom">
+            <button data-factor=".86" aria-label="Zoom out">−</button><output>100%</output>
+            <button data-factor="1.16" aria-label="Zoom in">+</button>
+          </div>
+          <button data-home title="Reset camera (R)">Reset</button>
+        </div>
+        <small id="hint"></small>
+      </div>
+    </section>
+    <aside id="chat" aria-label="Agent conversation">
+      <div class="bar"><span>Agent <em>Local rules</em></span><div><button class="link" id="reset">New chat</button><button id="toControls" class="link" hidden>Controls →</button></div></div>
+      <div class="group" id="stackControls">
+        <div id="caseTabs" class="tabs">
+          <button data-case="strain">Strain</button><button data-case="gap">Gap</button><button data-case="control">Control</button>
+        </div>
+        <div id="privateLabel" class="row" hidden><strong>Local CSV</strong><span class="tag">Read only</span></div>
+        <div class="row"><label for="layer">Inspect section</label><output for="layer" id="counter"></output></div>
+        <input id="layer" type="range" min="1" max="13" step="1" value="7">
+      </div>
+      <div id="thread" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <div id="composer">
+        <div class="choices">
+          <button id="action">Screen stack</button>
+          <button id="follow">Try Drd2</button>
+        </div>
+        <form id="prompt">
+          <textarea id="message" rows="2" spellcheck="false" maxlength="500" aria-label="Message the local agent" placeholder="Ask about this stack or a marker…"></textarea>
+          <div class="row"><small>English / 中文 · Offline</small>
+            <button type="submit" aria-label="Send message" title="Send (Enter)"><svg viewBox="0 0 20 20"><path d="M10 17V3M4 9l6-6 6 6"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="info">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="kicker">ST-Volume</div>
+  <h1>Explore the demo</h1>
+  <h2>Atlas Studio</h2>
+  <p>Drag or use arrow keys to orbit. Zoom with the wheel or + and −. Select a region to isolate it, then move the AP cutaway to remove posterior bins. Explode moves six depth blocks apart for viewing only.</p>
+  <p>Animal 1 · <a href="https://cellxgene.cziscience.com/collections/0cca8620-8dee-45d0-aef5-23f032a5cf09" target="_blank" rel="noopener">Mouse brain MERFISH atlas ↗</a>. The overview summarizes 240,000 predicted sites from 300 virtual sections between 129 measured sections. Bins show transferred region labels or mean predicted expression, clipped at the positive 99.5th percentile per gene. Colors are relative, not comparable across genes.</p>
+  <h2>Agent Workbench</h2>
+  <p>Try “Screen the gap”, “Why?”, then “Confirm preview” or “Undo”. Try “Compare”, “Swipe”, “Show S08” or “Where is Drd2 highest?” 中文示例：检查缺损、为什么、确认预览、撤销、查看 S08。 The screen uses observed coordinates, not the preset name. A nomination is for review only. Confirm to compare with the precomputed recovery, or start over. The original stays intact.</p>
+  <p>Choose Neighbors for three adjacent sections at a shared scale. Press R for camera reset, ? for this guide. Both views run locally. This is an interactive replay, not live inference. No language model, API key or data upload is needed. For a new 13-section CSV, use the Python package:</p>
+  <code>python -m scripts.screen_stack data/stack.csv --review-html outputs/review.html</code>
+  <p>The optional report contains your section labels, depths and sampled geometry. Keep it private. It never opens a recovery preview. The separate MERFISH example always uses bundled data.</p>
+</dialog>
+<noscript>Enable JavaScript to use this offline viewer.</noscript>
+<script src="atlas.js"></script><script src="replay.js"></script>
+<script src="render.js"></script><script src="webgl.js"></script>
+<script src="agent.js"></script><script src="studio.js"></script>
+</body>
+</html>

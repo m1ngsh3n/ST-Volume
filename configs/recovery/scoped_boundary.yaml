@@ -1,0 +1,27 @@
+schema_version: st_volume_scoped_boundary_settings_v1
+labels_allowed: false
+
+angle_grid_degrees: [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345]
+severity_grid: [0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20, 0.22, 0.24, 0.28, 0.32, 0.38, 0.46]
+boundary:
+  sector_width: 0.70
+  minimum_signed_tip_delta: 0.010
+  minimum_family_gain: 0.20
+safety:
+  minimum_slice_support: 0.6666666666666666
+  maximum_area_change: 0.12
+  minimum_support_loo_null_excess: 0.010
+  reject_on_support_loo_activation: false
+reference:
+  backend: legacy_piecewise_support_only
+  representation: mass_conserving_spot_proxy
+  epsilon: 0.02
+  spatial_weight: 1.0
+  latent_weight: 0.0
+  max_paths: 4
+identifiability:
+  enabled: true
+  selector: support_synthetic_increment_v1
+  boundary_training_severity: 0.20
+  boundary_minimum_null_magnitude_ratio: 3.0
+  boundary_minimum_projected_null_ratio: 1.35

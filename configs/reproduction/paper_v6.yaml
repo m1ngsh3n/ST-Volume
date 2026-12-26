@@ -1,0 +1,75 @@
+schema_version: st_volume_paper_release_v6_srgr_single_xy
+mode: standard
+labels_allowed: false
+
+paper_routes:
+  reconstruction: src.release.STVolume
+  recovery:
+    entrypoint: src.recovery.coordinate.CoordinateRecovery
+    modes: [boundary, global_strain]
+    user_supplied: [suspect_sections, task_mode]
+    automatic_four_task_classifier: false
+  completion:
+    entrypoint: src.recovery.dropout.DropoutResearchCompletion
+    task: local_observation_dropout
+    observations_and_queries_separate: true
+
+input:
+  coordinate_contract: prealigned_support_coordinates
+  registration_provenance_required: true
+  molecular_contract: preprocessed_support_expression_and_latent
+  preprocessing_provenance_required: true
+registration:
+  performed_by_release: false
+preprocessing:
+  performed_by_release: false
+
+transport:
+  epsilon: 0.02
+  spatial_weight: 1.0
+  latent_weight: 0.0
+  z_weight_distance_floor: 1.0
+  strict_convergence: false
+  max_pair_entries: null
+
+geometry:
+  backend: support_residual_ot
+  refinement:
+    eta: 0.5
+    bandwidth_factor: 2.0
+    local_k: 8
+    kernel_neighbors: 24
+    shrink_factors: [1.0, 0.5, 0.25, 0.0]
+    support_anchor_fraction: 0.25
+    correspondence:
+      entropic_regularization: 0.05
+      marginal_relaxation: 1.0
+      max_iterations: 2000
+      stop_threshold: 1.0e-7
+    safety:
+      edge_ratio_min: 0.5
+      edge_ratio_max: 2.0
+      min_neighborhood_preservation: 0.5
+      max_crowding_fraction: 0.05
+      min_local_jacobian: 0.1
+      area_ratio_min: 0.8
+      area_ratio_max: 1.2
+  output_measure:
+    semantics: support_interpolated_mass_conserving_spot_proxy
+    cardinality: linear_visible_support_count_interpolation
+    path_weighting: endpoint_partition_of_unity
+    quantizer: deterministic_recursive_equal_mass_spatial_barycentres
+
+expression:
+  readout: pointwise_continuous_molecular_field_v3
+  atom_reader:
+    policy: ot_local_gene_fusion
+  pointwise_field:
+    selected_candidate: C_reference_atlas_wendland
+    kernel: wendland_c2
+    radius_neighbors: 24
+    radius_factor: 1.5
+    evaluation_chunk_size: 512
+    reference_depths_per_interval: 1
+    reference_z_scale: 0.35
+    reference_atlas_measure: mass_weighted_bidirectional_atoms

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ST-Volume in your research, please cite this software."
+title: "ST-Volume"
+type: software
+authors:
+  - name: "ST-Volume contributors"
+license: MIT
+abstract: >-
+  Software for deformation recovery and continuous three-dimensional
+  reconstruction of spatial transcriptomics data from serial sections.
+  Includes a local interactive atlas and a screening workbench.
