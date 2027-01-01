@@ -1,5 +1,6 @@
 """Bundle the viewer as one portable HTML file. Uses only the standard library."""
 import argparse
+from base64 import b64encode
 from html import escape
 import json
 from pathlib import Path
@@ -20,7 +21,9 @@ def standalone(*, review=None):
         if html.count(link) != 1 or f"</{tag}" in body.lower():
             raise ValueError(f"Cannot embed {name} safely")
         html = html.replace(link, f"<{tag}>\n{body}\n</{tag}>")
-    if re.search(r'<(?:link|script|img)\b[^>]*(?:href|src)=', html):
+    wordmark = b64encode((docs / "wordmark.svg").read_bytes()).decode("ascii")
+    html = html.replace('src="wordmark.svg"', f'src="data:image/svg+xml;base64,{wordmark}"')
+    if re.search(r'<(?:link|script|img)\b[^>]*(?:href|src)=(?!"data:image/svg\+xml;base64,)', html):
         raise ValueError("Viewer still requires external files")
     if review is not None:
         placeholder = '<template id="reviewData">null</template>'

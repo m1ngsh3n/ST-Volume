@@ -1,20 +1,16 @@
-<h1 align="center">ST-Volume</h1>
-<p align="center"><strong>Reconstruct virtual sections, query 3D gene expression and review tissue geometry.</strong></p>
+<h1 align="center">
+  <a href="https://m1ngsh3n.github.io/ST-Volume/"><img src="docs/wordmark.svg" width="360" alt="ST-Volume"></a>
+</h1>
+<p align="center"><strong>Deformation recovery and 3D reconstruction for spatial transcriptomics</strong></p>
 <p align="center">
-  <a href="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml"><img src="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml/badge.svg?branch=main" alt="CPU tests on main"></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.10-366C91.svg" alt="Tested with Python 3.10"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-557969.svg" alt="MIT license"></a>
+  <a href="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml"><img src="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml/badge.svg?branch=main" width="120" alt="CPU tests on main"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.10-366C91.svg" width="88" alt="Tested with Python 3.10"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-557969.svg" width="68" alt="MIT license"></a>
 </p>
 <p align="center">
-  <a href="https://m1ngsh3n.github.io/ST-Volume/"><strong>Open Atlas Studio</strong></a> &nbsp;·&nbsp;
-  <a href="https://m1ngsh3n.github.io/ST-Volume/#review"><strong>Try Agent Workbench</strong></a> &nbsp;·&nbsp;
-  <a href="https://m1ngsh3n.github.io/ST-Volume/#ask"><strong>Ask the atlas</strong></a>
-</p>
-<p align="center">
-  <a href="#quick-start">Run locally</a> &nbsp;·&nbsp;
-  <a href="docs/reproduce.md">Reproduce a section</a> &nbsp;·&nbsp;
-  <a href="METHODS.md">Methods &amp; metrics</a> &nbsp;·&nbsp;
-  <a href="#citation-and-license">Cite ST-Volume</a>
+  <a href="https://m1ngsh3n.github.io/ST-Volume/"><strong>Atlas Studio</strong></a> ·
+  <a href="https://m1ngsh3n.github.io/ST-Volume/#review"><strong>Agent Workbench</strong></a> ·
+  <a href="https://m1ngsh3n.github.io/ST-Volume/#ask" title="Ask the atlas"><strong>Ask</strong></a>
 </p>
 
 <picture>
@@ -23,6 +19,13 @@
 </picture>
 
 *MERFISH mouse brain, Animal 1.* Two views of the same reconstructed hemisphere. Left: transferred anatomical regions. Right: predicted *Slc17a7* expression above a display threshold. [High-resolution still](docs/atlas-poster.png) · [Data and rendering](docs/atlas.md)
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/reproduce.md">Reproduce</a> ·
+  <a href="METHODS.md">Methods</a> ·
+  <a href="#citation-and-license">Cite</a>
+</p>
 
 ST-Volume fits a geometric and molecular model to aligned spatial transcriptomics sections. Query a missing depth or specific XYZ locations. A separate coordinate-only screen proposes possible perturbations for review; recovery requires an explicit task.
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 174 2010 356" width="1005" height="178" role="img" aria-labelledby="name">
+  <title id="name">ST-Volume</title>
+  <style>
+    svg {
+      --ink: #192d70; --blue: #143e81; --sweep: #1b60b6;
+      --fold: #12419c; --sky: #36ace1; --sea: #096eac; --teal: #048c7e;
+      --coral: #f36d43; --orange: #f58949;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --ink: #81a9ff; --blue: #78b7ff; --sweep: #b4e4ff;
+        --fold: #4489e5; --sky: #95e6ff; --sea: #58c6f6; --teal: #51dec1;
+        --coral: #ff8759; --orange: #ffb06a;
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="initials" gradientUnits="userSpaceOnUse" x1="160" x2="510">
+      <stop stop-color="var(--ink)"/>
+      <stop offset="1" stop-color="var(--blue)"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="1" x2="1" y2=".25">
+      <stop stop-color="var(--sweep)"/>
+      <stop offset="1" stop-color="var(--blue)"/>
+    </linearGradient>
+    <linearGradient id="dash">
+      <stop stop-color="var(--coral)"/>
+      <stop offset="1" stop-color="var(--orange)"/>
+    </linearGradient>
+    <linearGradient id="down" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="var(--fold)"/>
+      <stop offset="1" stop-color="var(--sweep)"/>
+    </linearGradient>
+    <linearGradient id="up" x1=".15" y1="1" x2=".72" y2=".2">
+      <stop stop-color="var(--fold)"/>
+      <stop offset="1" stop-color="var(--sky)"/>
+    </linearGradient>
+    <linearGradient id="volume" gradientUnits="userSpaceOnUse" x1="955" x2="2010">
+      <stop stop-color="var(--sea)"/>
+      <stop offset="1" stop-color="var(--teal)"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sweep)" d="M155 322C125 226 260 169 353.5 214L339 281H335.5C332 247 310 219 275 219C227 219 157 278 155 322Z"/>
+  <g fill="url(#initials)">
+    <path d="M159 328C158.5 297.5 190.5 262.5 225 240C199 276 213 296 256 324C297 351 328 368 328 407C328 466 266 513 194 513C153 513 122 500 96 484C99 460 108 441 118 420H121C125 467 161 498 204 498C240 498 269 471 269 439C268 387 197 386 159 328Z"/>
+    <path d="M387 204.5Q513 210 630.5 204.5L610 276.5H606.5C608 228 582 219.5 537 219.5L468 459Q457 497 500 501L499 505H357L358 501Q392 499 400 478L474.5 219.5C419 219 392 231 362 276.5H358Z"/>
+  </g>
+  <path fill="url(#dash)" d="M553 387.5C608 337 649 384 731 324.5C705 373 655 388 616 387.5Z"/>
+  <path fill="url(#up)" d="M802 475L955 235Q974 207 940 203L941 200H1047L1046 202Q1019 208 999 235L815 519H813Z"/>
+  <path fill="url(#down)" d="M707 204L708 200.5H835L834 203.5Q795 206 804 243L855 457L815 519H813L738 238Q732 211 707 204Z"/>
+  <path fill="var(--fold)" opacity=".68" d="M802 475L845 410L855 457L815 519H813Z"/>
+  <g fill="url(#volume)">
+    <path fill-rule="evenodd" d="M936.5 440C936.5 360 1014 291.5 1084 292C1135.5 292 1166.5 322 1166.5 366C1166.5 429.5 1098 513.5 1020 511.5C966 511.5 936.5 485 936.5 440ZM982 455C982 486 997 502.5 1022 502.5C1087 502.5 1116.5 404 1118.5 352C1117 323 1107 305 1081 304C1020 305 982 403.5 982 455Z"/>
+    <path fill="var(--sky)" opacity=".8" d="M986 444C1009 482 1055 482 1090 444C1063 486 1003 492 986 444Z"/>
+    <path d="M1207 201L1208 198L1301.5 185C1278 254 1219.5 450.5 1216.5 469C1216.5 493 1241 484 1264 458L1267.5 460C1247 493 1223 509 1197 509C1166 509 1162 488 1173 447L1236 229C1242 206 1235 203 1207 201Z"/>
+    <path d="M1291 313L1292 310L1375 294L1335 440C1326 470 1332 481 1354 481C1381 481 1415 447 1428 408L1449 339Q1458 316 1427.5 313L1428.5 310L1510 294L1463 457C1451 498 1481 484 1504 458L1507 460C1485 492 1461 509 1436 509Q1402 509 1419 451L1423 437C1396 479 1363 509 1327 509C1284 509 1275 481 1286.5 438L1313 340Q1322 316 1291 313Z"/>
+    <path d="M1510.5 505L1554 342Q1564 315 1531 313L1532 310L1613 294L1594 367C1618 323 1654 292 1688 292C1726 292 1741 319 1726 366C1750.5 313 1786.5 292 1819 292C1861 292 1875 321 1862 365L1835 460C1825 498 1851 487 1876 459L1880 461C1856 495 1831 509 1809 509Q1773 509 1789 452L1811 372C1822 334 1812 321 1792 321C1764 321 1734 353 1717 411L1692.5 505H1643.5L1680 365C1689 333 1678 321 1658 321C1625 321 1596 369 1585 411L1559 505Z"/>
+    <path fill-rule="evenodd" d="M1940 403C1932 448 1951 480 1991 480Q2039 480 2075 429H2079C2051 482 2006 509.5 1961 509.5C1914 509.5 1886 479 1886 432C1889 362 1950.5 295.5 2017 293C2059 293 2078.5 312 2078.5 336C2078.5 367 2033 398 1940 403ZM1942 395.5C2000 391 2035 360 2035 330Q2035 304 2013 304C1988 304 1959 340 1942 395.5Z"/>
+  </g>
+</svg>

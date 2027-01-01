@@ -39,6 +39,8 @@ def test_shareable_html():
     html = standalone()
     assert "<script src=" not in html
     assert "<link rel=" not in html
+    logo = base64.b64encode((DOCS / "wordmark.svg").read_bytes()).decode("ascii")
+    assert html.count(f'src="data:image/svg+xml;base64,{logo}"') == 1
     assert "const atlas =" in html and "const replay =" in html
     assert html.count("<script>") == html.count("</script>") == 6
     assert (DOCS / "webgl.js").read_text(encoding="utf8") in html

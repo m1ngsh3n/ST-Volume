@@ -6,7 +6,7 @@
 
 Open [Atlas Studio](https://m1ngsh3n.github.io/ST-Volume/), [Ask the atlas](https://m1ngsh3n.github.io/ST-Volume/#ask) or [Agent Workbench](https://m1ngsh3n.github.io/ST-Volume/#review) directly in your browser.
 
-For offline use, download and extract this repository, then open `docs/index.html`. Keep the CSS and JS files beside it. The app works from disk and does not call a model or upload files.
+For offline use, download and extract this repository, then open `docs/index.html`. Keep the SVG, CSS and JS files beside it. The app works from disk and does not call a model or upload files.
 
 - **Atlas.** Drag or use arrow keys to orbit. The wheel and ± buttons control magnification. Select a region to fit that region to the view. Hover over a visible glyph to inspect a display bin, not an individual measured cell. Click a bin to pin its AP, ML and DV coordinates and all four relative marker levels. R resets the camera. Reset all also clears the selection and filters.
 - **Ask.** Open the conversation beside the volume. Try `Compare Drd2 in striatum and hippocampus` or `Show Gad2 in cerebellum`. Each result bar shows a mean on the full 0–100% marker scale. Click the region to inspect it and use **Controls** to adjust the view. Atlas and Workbench conversations are separate.
@@ -35,7 +35,7 @@ This is a **display derivative**, not a downloadable expression dataset. The und
 
 For a local HTTP preview, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root. Open <http://127.0.0.1:8000/>. Stop with Ctrl+C.
 
-For GitHub Pages, use the repository’s `docs/` directory as the site source. No build service or API token is required by the app. The minimum static files are `index.html`, `studio.css`, `atlas.js`, `replay.js`, `render.js`, `webgl.js`, `agent.js` and `studio.js`. Deploy them together. Use the site root followed by `#review` for a direct link to the conversation.
+For GitHub Pages, use the repository’s `docs/` directory as the site source. No build service or API token is required by the app. The minimum static files are `index.html`, `wordmark.svg`, `studio.css`, `atlas.js`, `replay.js`, `render.js`, `webgl.js`, `agent.js` and `studio.js`. Deploy them together. Use the site root followed by `#review` for a direct link to the conversation.
 
 For a portable copy, run `python -m scripts.export_demo` and share the resulting `outputs/ST-Volume.html`. The generated file is deliberately excluded from Git. With the optional Playwright setup below, `python -m scripts.check_viewer` checks the site files and a fresh single-file export with network access disabled.
 
