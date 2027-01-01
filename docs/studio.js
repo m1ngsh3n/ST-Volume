@@ -4,6 +4,8 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const pressed=(el,yes)=>el.setAttribute("aria-pressed",yes);
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const nfmt=n=>n.toLocaleString("en-US");
+const figureFamily=getComputedStyle(document.documentElement).getPropertyValue("--figure-font").trim();
+const figureFont=(size,style="bold")=>style+" "+size+"px "+figureFamily;
 const localReview=JSON.parse($("reviewData").content.textContent);
 const brain=makeAtlas(atlas), amber="#ffba70",mint="#77eed8",blue="#98bcdd";
 const orientation=()=>({yaw:2.61,pitch:.29,zoom:1});
@@ -99,7 +101,7 @@ function updateCompass(){
   });
   $("compass").innerHTML='<svg viewBox="-45 -45 90 90">'+axes.map(([name,x,y,color])=>
     '<path stroke="'+color+'" opacity=".68" d="M'+(-x*16)+' '+(-y*16)+'L'+(x*30)+' '+(y*30)+'"/>'+
-    '<text fill="'+color+'" x="'+(37*x)+'" y="'+(37*y+3)+'" text-anchor="middle" font-size="10">'+name+'</text>'
+    '<text fill="'+color+'" x="'+(37*x)+'" y="'+(37*y+3)+'" text-anchor="middle" font-size="11">'+name+'</text>'
   ).join("")+'</svg>';
 }
 function setMode(gene,style=gene>=0?"gene":"domains",region=-1){
@@ -302,7 +304,7 @@ all("[data-export]").forEach(b=>b.onclick=()=>{
   link.download="ST-Volume-"+(reviewing?kind:"MERFISH")+".png";link.href=snap.toDataURL();link.click()
 });
 function label(ctx,s,x,y,size,color,align="center"){
-  ctx.font="600 "+size+"px Segoe UI, sans-serif";ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(s,x,y)
+  ctx.font=figureFont(size);ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(s,x,y)
 }
 let kind="strain", selected=replay.editedIndex, phase=0, view="stack";
 function moveDivider(e){
@@ -343,7 +345,7 @@ function drawReview(ctx,w,h){
       ctx.save();ctx.beginPath();ctx.rect(W*k+2,cy-offset+10,W-4,2*offset-20);ctx.clip();
       for(const [x,y] of pts)dot(cx+x*scale,cy-y*scale,.44*scale,color);
       ctx.restore();
-      ctx.font="600 "+(W<170?12:15)+"px Segoe UI, sans-serif";
+      ctx.font=figureFont(W<170?13:16);
       ctx.fillStyle=color;ctx.textAlign="center";ctx.fillText(nameOf(i),cx,cy-offset+4,W-12);
       label(ctx,pts.length+(localReview?" sampled":" sites"),cx,cy+offset+4,W<170?10:12,"#b8b7bc");
       ctx.restore();

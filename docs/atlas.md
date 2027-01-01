@@ -49,4 +49,6 @@ python -m playwright install chromium
 python -m scripts.preview_browser
 ```
 
-Use `--channel msedge` instead of installing Chromium if Edge is already installed. The synchronized movie and poster use the same camera for the region map and *Slc17a7* (display levels ≥ 80/255). Both interface screenshots are captured from the working page. Use `--ui-only` to refresh just those images. The [Flysta3D example](reproduce.md) has its own data and plotting procedure.
+Use `--channel msedge` instead of installing Chromium if Edge is already installed. The synchronized movie and poster use the same camera for the region map and *Slc17a7* (display levels ≥ 80/255). All three interface screenshots are captured from the working page. Use `--ui-only` to refresh just those images. The [Flysta3D example](reproduce.md) has its own data and plotting procedure.
+
+Figure labels use Times New Roman when installed, with a local serif fallback. The viewer does not download fonts. To match the README images, render on a system with Times New Roman installed.

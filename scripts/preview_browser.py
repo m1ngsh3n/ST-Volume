@@ -23,12 +23,12 @@ FRAME = """([t,scale])=>{
     const opts=i?{...camera,gene:0,threshold:80}:camera;
     brain.render(c.getContext("2d"),c.width,c.height,opts);
     ctx.imageSmoothingQuality="high";ctx.drawImage(c,x+8,49,432,254);
-    label(ctx,i?"Predicted expression":"Anatomical regions",x+25,32,17,"#e7eff9","left");
+    label(ctx,i?"Predicted expression":"Anatomical regions",x+25,32,19,"#e7eff9","left");
     if(i){
-      ctx.fillStyle="#77e7d0";ctx.font="italic 20px Georgia,serif";
+      ctx.fillStyle="#77e7d0";ctx.font=figureFont(21,"italic");
       ctx.textAlign="right";ctx.fillText("Slc17a7",x+424,32)
     }else{
-      label(ctx,"MERFISH",x+424,32,13,"#77e7d0","right")
+      label(ctx,"MERFISH",x+424,32,14,"#77e7d0","right")
     }
   }
   ctx.fillStyle="#2a3e4e";ctx.fillRect(448,24,1,276);
@@ -81,7 +81,7 @@ def review(page):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--channel", help="Optional installed Chromium channel, e.g. msedge")
-    parser.add_argument("--ui-only", action="store_true", help="Refresh the two interface screenshots only")
+    parser.add_argument("--ui-only", action="store_true", help="Refresh the three interface screenshots only")
     parser.add_argument("--frames", type=int, default=44)
     args = parser.parse_args()
     with sync_playwright() as pw:

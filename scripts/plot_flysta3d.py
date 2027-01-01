@@ -7,6 +7,7 @@ import numpy as np
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
+from matplotlib.font_manager import FontProperties
 from matplotlib.lines import Line2D
 
 from src.release.io import sha256
@@ -31,10 +32,11 @@ def draw(folder, destination, dpi=180):
     vmax = float(np.quantile(values[values > 0], .95))
     fig = Figure(figsize=(14, 4.3), facecolor=BG, dpi=dpi)
     FigureCanvasAgg(fig)
+    family = FontProperties(family=["Times New Roman", "Liberation Serif", "DejaVu Serif"]).get_name()
 
     def text(x, y, value, size=12, color=INK, weight="normal", align="left", style="normal"):
-        fig.text(x, y, value, color=color, fontsize=size, weight=weight, fontstyle=style,
-                 ha=align, va="center", fontfamily="DejaVu Sans")
+        fig.text(x, y, value, color=color, fontsize=size + 1, weight=weight, fontstyle=style,
+                 ha=align, va="center", fontfamily=family)
 
     def line(x, y, c):
         fig.add_artist(Line2D(x, y, transform=fig.transFigure, color=c, lw=.8))
