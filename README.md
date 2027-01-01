@@ -1,11 +1,11 @@
 <h1 align="center">
   <a href="https://m1ngsh3n.github.io/ST-Volume/"><img src="docs/wordmark.svg" width="360" alt="ST-Volume"></a>
 </h1>
-<p align="center"><strong>Deformation recovery and 3D reconstruction for spatial transcriptomics</strong></p>
+<p align="center"><strong>3D reconstruction and deformation recovery for spatial transcriptomics</strong></p>
 <p align="center">
-  <a href="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml"><img src="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml/badge.svg?branch=main" width="120" alt="CPU tests on main"></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.10-366C91.svg" width="88" alt="Tested with Python 3.10"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-557969.svg" width="68" alt="MIT license"></a>
+  <a href="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml"><img src="https://github.com/m1ngsh3n/ST-Volume/actions/workflows/tests.yml/badge.svg?branch=main" height="19" alt="CPU tests on main"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.10-366C91.svg" height="19" alt="Tested with Python 3.10"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-557969.svg" height="19" alt="MIT license"></a>
 </p>
 <p align="center">
   <a href="https://m1ngsh3n.github.io/ST-Volume/"><strong>Atlas Studio</strong></a> ·
